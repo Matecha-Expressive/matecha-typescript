@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true, "noImplicitAny": false, "strictNullChecks": false, "strictPropertyInitialization": false,
+    "useDefineForClassFields": true, "skipLibCheck": true, "noEmit": true, "allowImportingTsExtensions": false,
+    "declaration": false, "isolatedModules": true
+  },
+  "include": ["src/**/*.ts"]
+}
