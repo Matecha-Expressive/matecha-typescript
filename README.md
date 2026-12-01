@@ -59,6 +59,8 @@ members, ~90 `as any` casts). The public surface (props, element classes, tag ma
 `noImplicitAny` / `strictNullChecks` can be done file by file. `declare` fields emit no JavaScript — a normal class
 field would shadow the reactive accessors that `MateElement` defines on the prototype.
 
+> **Note:** The generation scripts for each component's `README.md` and preview images (`.png`) were created using Claude.
+
 ## Adding a component
 
 1. `src/components/<name>/md-<name>.ts` — `import { MateElement, css, defineElement } from '../../core/mate-element.js'` (keep the `.js` suffix).
