@@ -85,7 +85,6 @@ transition:clip-path .46s var(--mate-spring-spatial),opacity .2s ease,visibility
     it.forEach((x, i) => x.style.setProperty("--_d", this.expanded ? `${(0.05 + i * 0.035).toFixed(3)}s` : "0s"));
     const tb = this.$(".tb");
     tb.style.setProperty("--_r", this.horizontal ? "32px" : "36px");
-    void n;
   }
   update() {
     this._stagger();

@@ -7,6 +7,11 @@ import '../icon-button/md-icon-button.js';
 import { MdNavigationBar, MdNavigationTab } from '../navigation-bar/md-navigation-bar.js';
 declare class MdNavigationRailItem extends MdNavigationTab {
     static styles: any;
+    _h: any;
+    _hs: string;
+    _mount(): void;
+    _syncH(force?: boolean): void;
+    update(): void;
 }
 declare class MdNavigationRail extends MdNavigationBar {
     expanded: boolean;
