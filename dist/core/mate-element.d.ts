@@ -36,6 +36,7 @@ declare class MateElement extends HTMLElement {
     build?(): void;
     update?(): void;
     _holdT: ReturnType<typeof setTimeout>;
+    _holdTouch: boolean;
     _internals: ElementInternals;
     _reflecting: string | null;
     _reflect: Set<string>;

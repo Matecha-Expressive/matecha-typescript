@@ -1,6 +1,6 @@
 /**
  * @license
- * matecha 3.9.0 — Material 3 Expressive web components (Apache-2.0)
+ * matecha 4.0.0 — Material 3 Expressive web components (Apache-2.0)
  * API-compatible with @material/web v2.5.0. Built from the TypeScript sources in src/ — edit those, not this file.
  */
 import "../elevation/md-elevation.js";
@@ -11,16 +11,18 @@ import { CLOSE_SVG } from "../../core/utils.js";
 const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
 const CHIP_CSS = css`
 :host{display:inline-flex;vertical-align:top;outline:none;-webkit-tap-highlight-color:transparent;
---_r:var(--md-chip-container-shape,8px);--_rp:var(--md-chip-pressed-container-shape,16px);--_h:var(--md-chip-container-height,32px);
+--_r:var(--md-chip-container-shape,calc(var(--_h)/2));--_rs:var(--md-chip-selected-container-shape,8px);--_rp:var(--md-chip-pressed-container-shape,var(--_rs));--_h:var(--md-chip-container-height,32px);
 --_bg:var(--md-chip-container-color,transparent);--_fg:var(--md-chip-label-text-color,var(--md-sys-color-on-surface-variant));--_ic:var(--md-chip-icon-color,var(--md-sys-color-primary));
 --_bd:var(--md-chip-outline-color,var(--md-sys-color-outline-variant));--_bw:var(--md-chip-outline-width,1px);--_el:0;--_elh:1;
 --md-ripple-hover-color:var(--_fg);--md-ripple-pressed-opacity:0;--md-ripple-pressed-color:var(--_fg)}
+:host([shape=square]){--_r:var(--md-chip-container-shape,12px)}
 :host([disabled]),:host([soft-disabled]){pointer-events:none}
 :host([elevated]){--_bg:var(--md-chip-elevated-container-color,var(--md-sys-color-surface-container-low));--_bw:0px;--_el:1;--_elh:2}
 .chip{position:relative;display:inline-flex;align-items:center;box-sizing:border-box;height:var(--_h);border-radius:var(--_r);background:var(--_bg);color:var(--_fg);
 font:500 14px/20px var(--md-ref-typeface-plain,Inter,sans-serif);letter-spacing:.01em;
 transition:border-radius .32s cubic-bezier(.2,0,0,1),background-color .25s,color .25s,box-shadow .25s}
 .chip.hold{border-radius:var(--_rp)}
+:host([selected]) .chip:not(.hold){border-radius:var(--_rs)}
 .outline{position:absolute;inset:0;border-radius:inherit;border:var(--_bw) solid var(--_bd);pointer-events:none;transition:border-color .25s}
 md-elevation{--md-elevation-level:var(--_el);transition-duration:.25s}
 @media(hover:hover) and (pointer:fine){.chip:hover md-elevation{--md-elevation-level:var(--_elh)}}
@@ -54,7 +56,8 @@ class MdChip extends MateElement {
     href: { type: String, reflect: true },
     target: { type: String, reflect: true },
     download: { type: String },
-    hasIcon: { type: Boolean, attribute: "has-icon", reflect: true }
+    hasIcon: { type: Boolean, attribute: "has-icon", reflect: true },
+    shape: { type: String, reflect: true }
   };
   static styles = CHIP_CSS;
   static get observedAttributes() {

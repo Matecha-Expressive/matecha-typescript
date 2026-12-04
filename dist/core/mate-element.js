@@ -1,6 +1,6 @@
 /**
  * @license
- * matecha 3.9.0 — Material 3 Expressive web components (Apache-2.0)
+ * matecha 4.0.0 — Material 3 Expressive web components (Apache-2.0)
  * API-compatible with @material/web v2.5.0. Built from the TypeScript sources in src/ — edit those, not this file.
  */
 import "./tokens.js";
@@ -173,8 +173,15 @@ class MateElement extends HTMLElement {
         document.addEventListener("pointercancel", up, true);
       }
     };
-    target.addEventListener("pointerdown", on);
-    ["pointerup", "pointercancel", "pointerleave", "dragstart", "contextmenu", "lostpointercapture"].forEach((t) => target.addEventListener(t, off));
+    target.addEventListener("pointerdown", (e) => {
+      this._holdTouch = e.pointerType !== "mouse";
+      on(e);
+    });
+    ["pointerup", "pointercancel", "pointerleave", "dragstart", "lostpointercapture"].forEach((t) => target.addEventListener(t, off));
+    target.addEventListener("contextmenu", (e) => {
+      if (this._holdTouch) e.preventDefault();
+      else off();
+    });
     target.addEventListener("keydown", (e) => {
       if (e.key === " " || e.key === "Enter") on();
     });

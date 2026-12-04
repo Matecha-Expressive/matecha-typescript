@@ -25,6 +25,7 @@ declare class MdChip extends MateElement {
     target: string;
     download: string;
     hasIcon: boolean;
+    shape: string;
     static delegatesFocus: boolean;
     static ariaAttrs: string[];
     static props: Record<string, any>;

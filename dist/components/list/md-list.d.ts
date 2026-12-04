@@ -23,6 +23,8 @@ declare class MdListItem extends MateElement {
     disabled: boolean;
     swipeOpen: boolean;
     tapToggle: boolean;
+    itemHeight: string;
+    paddingBlock: string;
     static delegatesFocus: boolean;
     static props: Record<string, any>;
     static styles: any;
@@ -36,6 +38,9 @@ declare class MdListItem extends MateElement {
 }
 declare class MdList extends MateElement {
     flat: boolean;
+    itemHeight: string;
+    itemPaddingBlock: string;
+    itemGap: string;
     static props: Record<string, any>;
     static styles: any;
     build(): void;

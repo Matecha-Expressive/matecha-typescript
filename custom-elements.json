@@ -554,6 +554,176 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/components/button-group/md-button-group.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MdButtonGroup",
+          "description": "Button group: a spaced row of buttons where the pressed button widens and its neighbours shrink; items that do not fit collapse into an overflow (⋮) menu.",
+          "superclass": {
+            "name": "MateElement",
+            "module": "dist/core/mate-element.js"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "noOverflow",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "no-overflow"
+            },
+            {
+              "kind": "field",
+              "name": "noPressExpand",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "no-press-expand"
+            },
+            {
+              "kind": "field",
+              "name": "hasOverflow",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "has-overflow"
+            },
+            {
+              "kind": "field",
+              "name": "overflowLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"More\"",
+              "attribute": "overflow-label"
+            },
+            {
+              "kind": "field",
+              "name": "items"
+            },
+            {
+              "kind": "field",
+              "name": "visibleItems"
+            },
+            {
+              "kind": "method",
+              "name": "show"
+            },
+            {
+              "kind": "method",
+              "name": "close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "no-overflow",
+              "fieldName": "noOverflow",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "no-press-expand",
+              "fieldName": "noPressExpand",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "has-overflow",
+              "fieldName": "hasOverflow",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "overflow-label",
+              "fieldName": "overflowLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"More\""
+            }
+          ],
+          "slots": [
+            {
+              "name": "overflow-button"
+            },
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "overflow"
+            },
+            {
+              "name": "overflow-button"
+            },
+            {
+              "name": "menu"
+            }
+          ],
+          "tagName": "md-button-group",
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--md-button-group-spacing"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "MdVerticalButtonGroup",
+          "description": "Vertical button group: connected buttons stacked in a column; the selected item becomes a full pill. New in 4.0.0.",
+          "superclass": {
+            "name": "MdConnectedButtonGroup",
+            "module": "dist/components/connected-button-group/md-connected-button-group.js"
+          },
+          "members": [],
+          "attributes": [],
+          "tagName": "md-vertical-button-group",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MdButtonGroup",
+          "declaration": {
+            "name": "MdButtonGroup",
+            "module": "dist/components/button-group/md-button-group.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MdVerticalButtonGroup",
+          "declaration": {
+            "name": "MdVerticalButtonGroup",
+            "module": "dist/components/button-group/md-button-group.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "md-button-group",
+          "declaration": {
+            "name": "MdButtonGroup",
+            "module": "dist/components/button-group/md-button-group.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "md-vertical-button-group",
+          "declaration": {
+            "name": "MdVerticalButtonGroup",
+            "module": "dist/components/button-group/md-button-group.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/components/button/md-button.js",
       "declarations": [
         {
@@ -908,9 +1078,6 @@
           "cssProperties": [
             {
               "name": "--md-text-button-pressed-container-color"
-            },
-            {
-              "name": "--md-text-button-pressed-container-shape"
             }
           ]
         }
@@ -1672,6 +1839,14 @@
               "attribute": "has-icon"
             },
             {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "shape"
+            },
+            {
               "kind": "method",
               "name": "actionHTML"
             },
@@ -1750,6 +1925,13 @@
               "fieldName": "hasIcon",
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "name": "shape",
+              "fieldName": "shape",
+              "type": {
+                "text": "string"
               }
             }
           ],
@@ -4124,9 +4306,6 @@
               "name": "--md-icon-button-pressed-container-color"
             },
             {
-              "name": "--md-icon-button-pressed-container-shape"
-            },
-            {
               "name": "--md-icon-button-pressed-rotation"
             },
             {
@@ -4410,6 +4589,22 @@
             },
             {
               "kind": "field",
+              "name": "itemHeight",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "height"
+            },
+            {
+              "kind": "field",
+              "name": "paddingBlock",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "padding-block"
+            },
+            {
+              "kind": "field",
               "name": "isListItem"
             },
             {
@@ -4459,6 +4654,20 @@
               "fieldName": "tapToggle",
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "name": "height",
+              "fieldName": "itemHeight",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "padding-block",
+              "fieldName": "paddingBlock",
+              "type": {
+                "text": "string"
               }
             }
           ],
@@ -4515,10 +4724,19 @@
               "name": "--md-list-item-container-shape"
             },
             {
+              "name": "--md-list-item-min-height"
+            },
+            {
               "name": "--md-list-item-padding"
             },
             {
+              "name": "--md-list-item-padding-block"
+            },
+            {
               "name": "--md-list-item-pressed-container-color"
+            },
+            {
+              "name": "--md-list-item-row-min"
             }
           ]
         },
@@ -4541,6 +4759,30 @@
             },
             {
               "kind": "field",
+              "name": "itemHeight",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "item-height"
+            },
+            {
+              "kind": "field",
+              "name": "itemPaddingBlock",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "item-padding-block"
+            },
+            {
+              "kind": "field",
+              "name": "itemGap",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "item-gap"
+            },
+            {
+              "kind": "field",
               "name": "items"
             },
             {
@@ -4559,6 +4801,27 @@
               "type": {
                 "text": "boolean"
               }
+            },
+            {
+              "name": "item-height",
+              "fieldName": "itemHeight",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "item-padding-block",
+              "fieldName": "itemPaddingBlock",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "item-gap",
+              "fieldName": "itemGap",
+              "type": {
+                "text": "string"
+              }
             }
           ],
           "slots": [
@@ -4573,16 +4836,28 @@
               "name": "--md-list-container-color"
             },
             {
+              "name": "--md-list-gap"
+            },
+            {
               "name": "--md-list-item-container-color"
             },
             {
               "name": "--md-list-item-container-shape"
             },
             {
+              "name": "--md-list-item-min-height"
+            },
+            {
               "name": "--md-list-item-padding"
             },
             {
+              "name": "--md-list-item-padding-block"
+            },
+            {
               "name": "--md-list-item-pressed-container-color"
+            },
+            {
+              "name": "--md-list-item-row-min"
             },
             {
               "name": "--md-list-padding"
@@ -7070,6 +7345,22 @@
             },
             {
               "kind": "field",
+              "name": "hasNavigationIcon",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "has-navigation-icon"
+            },
+            {
+              "kind": "field",
+              "name": "hasActions",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "has-actions"
+            },
+            {
+              "kind": "field",
               "name": "size",
               "type": {
                 "text": "string"
@@ -7186,6 +7477,20 @@
               }
             },
             {
+              "name": "has-navigation-icon",
+              "fieldName": "hasNavigationIcon",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "has-actions",
+              "fieldName": "hasActions",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
               "name": "size",
               "fieldName": "size",
               "type": {
@@ -7223,18 +7528,30 @@
           ],
           "slots": [
             {
+              "name": "navigation-icon"
+            },
+            {
               "name": "leading-icon"
             },
             {
               "name": "trailing-icon"
+            },
+            {
+              "name": "actions"
             }
           ],
           "cssParts": [
+            {
+              "name": "navigation"
+            },
             {
               "name": "container"
             },
             {
               "name": "input"
+            },
+            {
+              "name": "actions"
             }
           ],
           "tagName": "md-search-bar",
@@ -7359,6 +7676,14 @@
             },
             {
               "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
               "name": "anchorElement"
             },
             {
@@ -7446,6 +7771,13 @@
               "type": {
                 "text": "boolean"
               }
+            },
+            {
+              "name": "heading",
+              "fieldName": "heading",
+              "type": {
+                "text": "string"
+              }
             }
           ],
           "events": [
@@ -7494,6 +7826,9 @@
           ],
           "slots": [
             {
+              "name": "navigation-icon"
+            },
+            {
               "name": "leading-icon"
             },
             {
@@ -7520,6 +7855,9 @@
               "name": "header"
             },
             {
+              "name": "navigation"
+            },
+            {
               "name": "leading"
             },
             {
@@ -7530,6 +7868,9 @@
             },
             {
               "name": "body"
+            },
+            {
+              "name": "heading"
             },
             {
               "name": "empty"
@@ -7558,6 +7899,9 @@
             },
             {
               "name": "--md-search-view-header-height"
+            },
+            {
+              "name": "--md-search-view-heading-color"
             },
             {
               "name": "--md-search-view-icon-color"
@@ -8475,6 +8819,310 @@
           "declaration": {
             "name": "MdOutlinedSelect",
             "module": "dist/components/select/md-select.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/side-sheet/md-side-sheet.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MdSideSheet",
+          "description": "Side sheet: a panel that slides in from the side. Modal (with scrim) or `standard` (docked, pushes content), with an optional back button, headline, close button and an actions row.",
+          "superclass": {
+            "name": "MateElement",
+            "module": "dist/core/mate-element.js"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "open"
+            },
+            {
+              "kind": "field",
+              "name": "standard",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "standard"
+            },
+            {
+              "kind": "field",
+              "name": "position",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"end\"",
+              "attribute": "position"
+            },
+            {
+              "kind": "field",
+              "name": "headline",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "headline"
+            },
+            {
+              "kind": "field",
+              "name": "back",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "back"
+            },
+            {
+              "kind": "field",
+              "name": "noClose",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "no-close"
+            },
+            {
+              "kind": "field",
+              "name": "hasActions",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "has-actions"
+            },
+            {
+              "kind": "field",
+              "name": "quick",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "quick"
+            },
+            {
+              "kind": "field",
+              "name": "returnValue",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "return-value"
+            },
+            {
+              "kind": "method",
+              "name": "show"
+            },
+            {
+              "kind": "method",
+              "name": "close"
+            },
+            {
+              "kind": "method",
+              "name": "toggle"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "fieldName": "open",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "standard",
+              "fieldName": "standard",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "position",
+              "fieldName": "position",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"end\""
+            },
+            {
+              "name": "headline",
+              "fieldName": "headline",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "back",
+              "fieldName": "back",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "no-close",
+              "fieldName": "noClose",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "has-actions",
+              "fieldName": "hasActions",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "quick",
+              "fieldName": "quick",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "return-value",
+              "fieldName": "returnValue",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "back",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "cancel",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "opened",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "close",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "closed",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "back-icon"
+            },
+            {
+              "name": "headline"
+            },
+            {
+              "name": "close-icon"
+            },
+            {
+              "name": "actions"
+            },
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "root"
+            },
+            {
+              "name": "scrim"
+            },
+            {
+              "name": "sheet"
+            },
+            {
+              "name": "header"
+            },
+            {
+              "name": "back"
+            },
+            {
+              "name": "headline"
+            },
+            {
+              "name": "close"
+            },
+            {
+              "name": "content"
+            },
+            {
+              "name": "divider"
+            },
+            {
+              "name": "actions"
+            }
+          ],
+          "tagName": "md-side-sheet",
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--md-side-sheet-container-color"
+            },
+            {
+              "name": "--md-side-sheet-container-shadow"
+            },
+            {
+              "name": "--md-side-sheet-container-shape"
+            },
+            {
+              "name": "--md-side-sheet-divider-color"
+            },
+            {
+              "name": "--md-side-sheet-headline-color"
+            },
+            {
+              "name": "--md-side-sheet-scrim-color"
+            },
+            {
+              "name": "--md-side-sheet-standard-container-shape"
+            },
+            {
+              "name": "--md-side-sheet-width"
+            },
+            {
+              "name": "--md-side-sheet-z-index"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MdSideSheet",
+          "declaration": {
+            "name": "MdSideSheet",
+            "module": "dist/components/side-sheet/md-side-sheet.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "md-side-sheet",
+          "declaration": {
+            "name": "MdSideSheet",
+            "module": "dist/components/side-sheet/md-side-sheet.js"
           }
         }
       ]

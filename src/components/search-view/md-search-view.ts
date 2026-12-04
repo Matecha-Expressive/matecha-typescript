@@ -31,9 +31,9 @@ class MdSearchView extends MateElement {
   declare _in: any;
   declare _s: any;
   declare _root: any;
-  declare open: boolean; declare fullscreen: boolean; declare anchor: string; declare trigger: string; declare value: string; declare placeholder: string; declare quick: boolean; declare name: string; declare noClear: boolean;
+  declare open: boolean; declare fullscreen: boolean; declare anchor: string; declare trigger: string; declare value: string; declare placeholder: string; declare quick: boolean; declare name: string; declare noClear: boolean; declare heading: string;
   static delegatesFocus = true;
-  static props: Record<string, any> = { open: { type: Boolean, reflect: true }, fullscreen: { type: Boolean, reflect: true }, anchor: { type: String }, trigger: { type: String }, value: { type: String }, placeholder: { type: String, default: 'Search' }, quick: { type: Boolean, reflect: true }, name: { type: String, reflect: true }, noClear: { type: Boolean, attribute: 'no-clear', reflect: true } };
+  static props: Record<string, any> = { open: { type: Boolean, reflect: true }, fullscreen: { type: Boolean, reflect: true }, anchor: { type: String }, trigger: { type: String }, value: { type: String }, placeholder: { type: String, default: 'Search' }, quick: { type: Boolean, reflect: true }, name: { type: String, reflect: true }, noClear: { type: Boolean, attribute: 'no-clear', reflect: true }, heading: { type: String } };
   static styles: any = css`
 :host{display:contents}
 .root{position:fixed;inset:0;z-index:var(--md-search-view-z-index,2700);display:none;pointer-events:none}
@@ -51,6 +51,7 @@ overflow:hidden;transition:background-color .2s,transform .3s var(--mate-spring-
 .lead:hover,.clear:hover{background:color-mix(in srgb,currentColor 8%,transparent)}.lead:active,.clear:active{transform:scale(.9)}
 .lead svg,.clear svg{width:24px;height:24px;fill:currentColor;display:block}
 .lead ::slotted(*){--md-icon-size:24px}
+.nav{display:contents}.nav ::slotted(*){--md-icon-size:24px;flex:none;color:var(--md-search-view-icon-color,var(--md-sys-color-on-surface))}
 :host(:not([fullscreen])) .lead{cursor:default}:host(:not([fullscreen])) .lead:hover{background:none}:host(:not([fullscreen])) .lead:active{transform:none}
 .ic-back{display:none}:host([fullscreen]) .ic-back{display:block}:host([fullscreen]) .ic-search{display:none}
 .in{flex:1;min-width:0;height:100%;border:0;margin:0;padding:0 4px;outline:none;background:transparent;color:inherit;font:inherit;letter-spacing:.01em;caret-color:var(--md-sys-color-primary);-webkit-appearance:none;appearance:none}
@@ -62,12 +63,13 @@ overflow:hidden;transition:background-color .2s,transform .3s var(--mate-spring-
 .empty{display:none;flex-direction:column;align-items:center;gap:12px;padding:32px 24px;text-align:center;color:var(--md-sys-color-on-surface);font:400 22px/28px var(--md-ref-typeface-brand,Inter,sans-serif)}
 .body.is-empty .empty{display:flex}
 ::slotted(md-list){--md-list-container-color:transparent}
+.rh{display:none;padding:16px 16px 4px;font:500 12px/16px var(--md-ref-typeface-plain,Inter,sans-serif);letter-spacing:.5px;color:var(--md-search-view-heading-color,var(--md-sys-color-on-surface-variant))}.rh.has{display:block}
 .empty ::slotted(md-icon){--md-icon-size:24px;color:var(--md-sys-color-primary)}
 .surface .divider,.surface .body{opacity:0;transition:opacity .18s ease .08s}.root.on .surface .divider,.root.on .surface .body{opacity:1}
 .surface .head>*{opacity:0;transition:opacity .15s ease .05s}.root.on .surface .head>*{opacity:1}
 :host([quick]) .surface *{transition:none!important}`;
   build() {
-    this.shadowRoot.innerHTML = `<div class="root" part="root"><div class="scrim" part="scrim"></div><div class="surface" part="surface" role="dialog" aria-modal="true"><div class="head" part="header"><button class="lead" part="leading" type="button" aria-label="Back"><md-ripple></md-ripple><slot name="leading-icon"><span class="ic-back">${_SV_BACK}</span><span class="ic-search">${_SV_SEARCH}</span></slot></button><input class="in" part="input" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false"><button class="clear" part="clear" type="button" aria-label="Clear"><md-ripple></md-ripple>${CLOSE_SVG}</button><slot name="trailing-icon"></slot></div><div class="divider"></div><div class="body is-empty" part="body"><slot></slot><div class="empty" part="empty"><slot name="empty"></slot></div></div></div></div>`;
+    this.shadowRoot.innerHTML = `<div class="root" part="root"><div class="scrim" part="scrim"></div><div class="surface" part="surface" role="dialog" aria-modal="true"><div class="head" part="header"><span class="nav" part="navigation"><slot name="navigation-icon"></slot></span><button class="lead" part="leading" type="button" aria-label="Back"><md-ripple></md-ripple><slot name="leading-icon"><span class="ic-back">${_SV_BACK}</span><span class="ic-search">${_SV_SEARCH}</span></slot></button><input class="in" part="input" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false"><button class="clear" part="clear" type="button" aria-label="Clear"><md-ripple></md-ripple>${CLOSE_SVG}</button><slot name="trailing-icon"></slot></div><div class="divider"></div><div class="body is-empty" part="body"><div class="rh" part="heading"></div><slot></slot><div class="empty" part="empty"><slot name="empty"></slot></div></div></div></div>`;
     this._root = this.$('.root'); this._s = this.$('.surface'); this._in = this.$('.in'); this._body = this.$('.body'); this._clear = this.$('.clear'); this._lead = this.$('.lead'); this._shown = false; this._a = null;
     const i = this._in;
     i.addEventListener('input', () => { this._p.value = i.value; this._schedule(); });
@@ -98,7 +100,7 @@ overflow:hidden;transition:background-color .2s,transform .3s var(--mate-spring-
   update() {
     this._bind(); const i = this._in; if (i.value !== this.value) i.value = this.value; i.placeholder = this.placeholder; this.name ? i.setAttribute('name', this.name) : i.removeAttribute('name');
     i.setAttribute('aria-label', this.getAttribute('aria-label') || this.placeholder || 'Search');
-    this._clear.classList.toggle('hide', this.noClear || (this.fullscreen && !this.value)); this._f();
+    this._clear.classList.toggle('hide', this.noClear || (this.fullscreen && !this.value)); { const rh = this.$('.rh'); rh.textContent = this.heading || ''; rh.classList.toggle('has', !!this.heading); } this._f();
     if (this.open && !this._shown) this._open(); else if (!this.open && this._shown) this._close(); else if (this._shown) this._layout();
   }
   _rect() { const a = this._anchorEl() || this._origin; return a && a.isConnected ? a.getBoundingClientRect() : null; }

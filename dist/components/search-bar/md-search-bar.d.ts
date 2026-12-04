@@ -18,6 +18,8 @@ declare class MdSearchBar extends MateElement {
     alignment: string;
     hasLeadingIcon: boolean;
     hasTrailingIcon: boolean;
+    hasNavigationIcon: boolean;
+    hasActions: boolean;
     size: string;
     barHeight: number;
     static formAssociated: boolean;

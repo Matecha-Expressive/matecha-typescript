@@ -31,6 +31,7 @@ import './components/select/md-select.js';
 import './components/search-bar/md-search-bar.js';
 import './components/dialog/md-dialog.js';
 import './components/connected-button-group/md-connected-button-group.js';
+import './components/button-group/md-button-group.js';
 import './components/split-button/md-split-button.js';
 import './components/segmented-button/md-segmented-button.js';
 import './components/fab-menu/md-fab-menu.js';
@@ -53,6 +54,7 @@ import './components/navigation-rail/md-navigation-rail.js';
 import './components/toggle-button/md-toggle-button.js';
 import './components/bottom-app-bar/md-bottom-app-bar.js';
 import './components/bottom-sheet/md-bottom-sheet.js';
+import './components/side-sheet/md-side-sheet.js';
 import './components/carousel/md-carousel.js';
 import './components/text-field-group/md-text-field-group.js';
 import './components/fab-toolbar/md-fab-toolbar.js';
@@ -82,6 +84,7 @@ export { MdFilledSelect, MdOutlinedSelect, MdSelectBase, MdSelectOption } from '
 export { MdSearchBar } from './components/search-bar/md-search-bar.js';
 export { MdDialog } from './components/dialog/md-dialog.js';
 export { MdConnectedButton, MdConnectedButtonGroup } from './components/connected-button-group/md-connected-button-group.js';
+export { MdButtonGroup, MdVerticalButtonGroup } from './components/button-group/md-button-group.js';
 export { MdSplitButton } from './components/split-button/md-split-button.js';
 export { MdOutlinedSegmentedButton, MdOutlinedSegmentedButtonSet, MdSegmentedButton, MdSegmentedButtonSet } from './components/segmented-button/md-segmented-button.js';
 export { MdFabMenu, MdFabMenuItem } from './components/fab-menu/md-fab-menu.js';
@@ -104,6 +107,7 @@ export { MdNavigationRail, MdNavigationRailItem } from './components/navigation-
 export { MdToggleButton } from './components/toggle-button/md-toggle-button.js';
 export { MdBottomAppBar } from './components/bottom-app-bar/md-bottom-app-bar.js';
 export { MdBottomSheet } from './components/bottom-sheet/md-bottom-sheet.js';
+export { MdSideSheet } from './components/side-sheet/md-side-sheet.js';
 export { MdCarousel, MdCarouselItem } from './components/carousel/md-carousel.js';
 export { MdTextFieldGroup } from './components/text-field-group/md-text-field-group.js';
 export { MdFabToolbar, MdToolbarFab } from './components/fab-toolbar/md-fab-toolbar.js';
@@ -132,4 +136,9 @@ if (typeof window !== 'undefined' && (window as any).MateChaComponents) {
 if (typeof window !== 'undefined' && (window as any).MateChaComponents) {
   (window as any).MateChaComponents.version = '3.8.0';
   (window as any).MateChaComponents.expressive.push('md-fab-toolbar', 'md-toolbar-fab', 'md-time-picker', 'md-date-picker');
+}
+
+if (typeof window !== 'undefined' && (window as any).MateChaComponents) {
+  (window as any).MateChaComponents.version = '4.0.0';
+  (window as any).MateChaComponents.expressive.push('md-button-group', 'md-vertical-button-group', 'md-side-sheet');
 }

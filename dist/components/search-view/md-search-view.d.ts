@@ -36,6 +36,7 @@ declare class MdSearchView extends MateElement {
     quick: boolean;
     name: string;
     noClear: boolean;
+    heading: string;
     static delegatesFocus: boolean;
     static props: Record<string, any>;
     static styles: any;

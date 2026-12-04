@@ -7,7 +7,7 @@ Written in TypeScript; the shipped JavaScript renders and animates exactly like 
 
 ```html
 <!-- everything: single file -->
-<script type="module" src="./matecha-3.9.0-all.js"></script>
+<script type="module" src="./matecha-4.0.0-all.js"></script>
 
 <!-- or only what you need (each module imports its own dependencies) -->
 <script type="module" src="./dist/components/button/md-button.js"></script>
